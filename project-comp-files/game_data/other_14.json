@@ -1,0 +1,31 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "LCK Oboe",
+	"Description": "",
+	"Category": "Capture",
+	"CreatedBy": "LIV Inc.",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+    {
+      "Name": "LCKOboe",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "PlatformAllowList": [ "Android" ]
+    }
+	],
+	"Plugins": [
+    {
+      "Name": "LCK",
+      "Enabled": true
+    }
+	]
+}

@@ -1,0 +1,52 @@
+{
+	"templateInstances": [
+		{
+			"instanceId": 640378961,
+			"targetTemplate":
+			{
+				"templateName": "Edge",
+				"projectSource":
+				{
+					"projectLinkVersion": 1,
+					"projectId": "7DDA7AED4A25DC15F8B9C6A552DA52D0",
+					"dataSource": "BakedFile",
+					"type": "Gamemode",
+					"editId": 0,
+					"saveTime": "2025.05.02-21.56.17",
+					"versionIdentifier": "00000000-",
+					"versionRange": "()",
+					"bundledIndex": "()"
+				}
+			},
+			"relativeTransform":
+			{
+				"rotation":
+				{
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"w": 1
+				},
+				"translation":
+				{
+					"x": 75,
+					"y": -125,
+					"z": -1000
+				},
+				"scale3D":
+				{
+					"x": 1,
+					"y": 1,
+					"z": 1
+				}
+			},
+			"metadata":
+			{
+				"isInteractable": true,
+				"folderName": "",
+				"orderPriority": 0
+			},
+			"displayName": "Edge"
+		}
+	]
+}

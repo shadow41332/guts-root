@@ -1,0 +1,380 @@
+{
+  "game": "Project Comp / Orion Drift",
+  "package": "com.projectcomp.game / com.AnotherAxiom.A2",
+  "engine": "Unreal Engine 5",
+  "developer": "Another Axiom",
+  "levels": {
+    "Asteroids": {
+      "projectId": "A6095D524468D0886BF9F78D92DA0132",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "Basic": {
+      "projectId": "DB0F833247B40778831B659A34C56566",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "BigBall": {
+      "projectId": "5F6845E5416A1E531DD6DB8C067ABFB7",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "BunnyHop": {
+      "projectId": "340E4B09434D383D5DBCD68D6E0F4D9F",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "Capture_The_Beacon": {
+      "projectId": "50D28E214126C27DBD897DBA730950FE",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "CurvedPath": {
+      "projectId": "52AC4F154961A9E34DF8B6BC32CFEB05",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "CurvedPath2": {
+      "projectId": "B9D075AA4DECCFF1714BE3A78BACD859",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "CurvedPathInverted": {
+      "projectId": "96D12BEB46094516D7603286B58AB1B4",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "DebuggingPromises": {
+      "projectId": "16E1009045233F951CB244AACFA32DE3",
+      "version": 10,
+      "sandbox_version": 8
+    },
+    "DebuggingPromises_Quests": {
+      "projectId": "55EC844B4503615FE7C3BD86E90834F6",
+      "version": 0,
+      "sandbox_version": 0
+    },
+    "DriftMineMainGamemode": {
+      "projectId": "5262AA404F11077DBC07658B4D4F5B43",
+      "version": 10,
+      "sandbox_version": 7
+    },
+    "EasyColumns": {
+      "projectId": "4DC497E941142BE6256C4684373C57BD",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "EasySteppingStones": {
+      "projectId": "6107398E409C829159E98A884C6CBF29",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "Empty": {
+      "projectId": "8AC807854274988DC1C193B4DD396542",
+      "version": 1,
+      "sandbox_version": 0
+    },
+    "Fan": {
+      "projectId": "705801544824788D69E6818EA460C28C",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "Fork": {
+      "projectId": "1C70C35D4E4D0CF407649AAF6A3F1422",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "HaydenDriftMine": {
+      "projectId": "43D751254CDA8925DC113DBA02839C23",
+      "version": 9,
+      "sandbox_version": 7
+    },
+    "HunterDriftMine": {
+      "projectId": "5029377B4165BFC96DB0E2A36EEC14BB",
+      "version": 9,
+      "sandbox_version": 7
+    },
+    "JakeTrapTesting": {
+      "projectId": "57F1EE9640EDF8EEE4B1BEAAF469A049",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "MonkeyBars": {
+      "projectId": "057821114E52B1D5FB89FDA714BE9F88",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "PKR_Rockwall": {
+      "projectId": "D2A11A724C42CE0EEA36C8B2081E4AD8",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "Platforms": {
+      "projectId": "108DBC4F49C0EC9B082AF7AC5412B117",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "Plinko": {
+      "projectId": "7CA6BBBD4E135824DCA5979F7678B6F8",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "RCBallMaze": {
+      "projectId": "2F6D71154B0D5B970E804C9CA6BCD529",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "RedCoin": {
+      "projectId": "0ECE51264DD5F38DD14346B2FF278ECE",
+      "version": 11,
+      "sandbox_version": 14
+    },
+    "ReplicationTest": {
+      "projectId": "588E454842104559008696BD0224EECB",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "Rotisserie": {
+      "projectId": "B45C6B0A413CFA74A53222A36738B930",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "Scraprun": {
+      "projectId": "2A2D4FBD42B970BB1F1CB3B72D597228",
+      "version": 1,
+      "sandbox_version": 0
+    },
+    "ScraprunEndTrap": {
+      "projectId": "706B904B43C4B1CA180310A1B8DA65C5",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "ScraprunStartArea": {
+      "projectId": "AC79E27945E5CDE47687049BB6093367",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "Scraprun/Scraprun2": {
+      "projectId": "0483F5DB4D279D7199B9E4874456CFA8",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "Scraprun/Scraprun3": {
+      "projectId": "0483F5DB4F679D7199B9E4874456CFA9",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "Scraprun/Scraprun3_Quests": {
+      "projectId": "7DEAF17448C445C5F2F3E9A12B76F854",
+      "version": 0,
+      "sandbox_version": 0
+    },
+    "SimpleTest": {
+      "projectId": "E5DA40894925DC907253FD93D3BC4F9B",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "SimpleTest_Quests": {
+      "projectId": "31F319E9489CF28AE8A8E89865651BD0",
+      "version": 0,
+      "sandbox_version": 0
+    },
+    "SingleTemplate": {
+      "projectId": "7DDA7AED4A25DC15F8B9C6A552DA52D0",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "Spinners": {
+      "projectId": "0F508AF34E53F09C5ED0B1BB7E6DFC5A",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "StickySlime": {
+      "projectId": "6405278142C218F1A52AA198584112BB",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "TKB_FTUE_Quests": {
+      "projectId": "D392B2554B10C415EB537CB3C6A6FAC2",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "TKB_Quest": {
+      "projectId": "8925631D48CC9CFF3524139EB32B1CEF",
+      "version": 7,
+      "sandbox_version": 0
+    },
+    "TKB_Quest_Quests": {
+      "projectId": "E6C582794F1DAE9CD866D4A056972AFD",
+      "version": 0,
+      "sandbox_version": 0
+    },
+    "Temp_Testing": {
+      "projectId": "0C0E308340BF178AA93BAFBF376C6AD8",
+      "version": 7,
+      "sandbox_version": 0
+    },
+    "Testing": {
+      "projectId": "77FFAB1D4665751868E96BA1D610AA95",
+      "version": 0,
+      "sandbox_version": 0
+    },
+    "TrapDoor": {
+      "projectId": "1D0D94914A6CEBF76451619279A5BA79",
+      "version": 11,
+      "sandbox_version": 27
+    },
+    "TwoPaths": {
+      "projectId": "0A9E79704224E620D229A994B6C6FB56",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "driftballcomp": {
+      "projectId": "CBF45EB3477BEC9BAFF408A0923F2F67",
+      "version": 11,
+      "sandbox_version": 28
+    },
+    "level_offset_3858790.json": {
+      "projectId": "5C7FB8FEE9AD412B8888D4831052AD00",
+      "version": 10,
+      "sandbox_version": 8
+    },
+    "level_offset_3896907.json": {
+      "projectId": "F291D745261D4DAF82F001D8F6ECB211",
+      "version": 8,
+      "sandbox_version": 0
+    },
+    "level_offset_3951751.json": {
+      "projectId": "F79DA85E4C9624F56BED8F867CD6D71F",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "soccer_big": {
+      "projectId": "44EF9809412A071CA498E597DD5A4569",
+      "version": 11,
+      "sandbox_version": 10
+    },
+    "zdrift": {
+      "projectId": "ED12A70B4EA6286A22C31BAB118A84C9",
+      "version": 11,
+      "sandbox_version": 118
+    },
+    "zdrift2": {
+      "projectId": "941993264B870AB6220BA8B06C8F7D13",
+      "version": 11,
+      "sandbox_version": 10
+    }
+  },
+  "game_modes": [
+    "Driftball",
+    "Driftball Comp",
+    "Scraprun",
+    "Scraprun 2",
+    "Scraprun 3",
+    "Parkour",
+    "Racing",
+    "Arena",
+    "Combat",
+    "Social",
+    "DriftMine",
+    "Capture The Beacon",
+    "Soccer"
+  ],
+  "districts": [
+    "Club",
+    "Driftball",
+    "Parkour",
+    "Scrap",
+    "Space",
+    "Spine"
+  ],
+  "scraprun_traps": [
+    "BigBall",
+    "BunnyHop",
+    "Asteroids",
+    "CurvedPath",
+    "CurvedPath2",
+    "CurvedPathInverted",
+    "EasyColumns",
+    "Fork",
+    "MonkeyBars",
+    "Platforms",
+    "TwoPaths",
+    "EasySteppingStones",
+    "Fan",
+    "Plinko",
+    "RCBallMaze",
+    "Rotisserie",
+    "Spinners",
+    "StickySlime",
+    "TrapDoor"
+  ],
+  "dashboard_system": {
+    "plugin": "LCKTabletOD",
+    "subsystems": [
+      "A2StationDashboardClient",
+      "A2StationDashboardSubsystem",
+      "StationDashboardManager",
+      "DashboardApiRequest"
+    ],
+    "features": [
+      "Station Browser",
+      "Fleet Management",
+      "Inventory",
+      "Progression / Tech Trees",
+      "Storefront",
+      "Quest Beacons",
+      "Challenge Leaderboards",
+      "Cosmetic Loadouts",
+      "Badges",
+      "Event Board",
+      "Arena Sign-ups",
+      "Moderation Tools"
+    ],
+    "permissions": [
+      "Admin",
+      "EventHost",
+      "Debug",
+      "Moderation",
+      "FleetConfigRead",
+      "FleetConfigWrite",
+      "AnonymousMode"
+    ],
+    "module_state_keys": [
+      "Scores",
+      "Rounds",
+      "SubVariables",
+      "Config",
+      "DefaultConfig",
+      "BasicConfigOverrides",
+      "DashboardConfigOverrides",
+      "TeamSizes",
+      "TeamColors",
+      "TeamDisplayStrings",
+      "ConfigMetadata",
+      "IsGameRunning",
+      "IsFanfareActive"
+    ]
+  },
+  "apis": {
+    "base": "api.oriondrift.net / static.aa-mothership.com",
+    "auth": "/v1/client/player/auth/QUEST",
+    "endpoints": [
+      "/v1/fleets",
+      "/v1/inventory",
+      "/v1/progression",
+      "/v1/purchase",
+      "/v1/storefront",
+      "/v1/moderation",
+      "/v1/title-data"
+    ]
+  },
+  "extracted_assets": {
+    "png_icons": 293,
+    "svg_icons": 220,
+    "level_definitions": 53,
+    "luau_scripts": 4,
+    "config_files": "DefaultEngine.ini, DefaultGame.ini, DefaultInput.ini, etc.",
+    "note": "Visual UI textures are in ASTC format in the 1.8GB ucas IoStore file"
+  }
+}

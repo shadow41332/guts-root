@@ -1,0 +1,70 @@
+{
+	"value":
+	{
+		"objects":
+		{
+		},
+		"settings":
+		{
+			"DefaultLODSettings":
+			{
+				"type": "NetworkedRawData",
+				"value": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+			}
+		},
+		"project":
+		{
+			"projectID": "DB0F833247B40778831B659A34C56566",
+			"Description": "",
+			"DisplayName": "Basic",
+			"IconName": "",
+			"MetaProjectVersion": 11,
+			"SandboxMigrationVersion": 10
+		},
+		"moduleState":
+		{
+			"Scores":
+			{
+			},
+			"Rounds":
+			{
+			},
+			"SubVariables":
+			{
+			},
+			"Config":
+			{
+			},
+			"DefaultConfig":
+			{
+			},
+			"BasicConfigOverrides":
+			{
+			},
+			"DashboardConfigOverrides":
+			{
+			},
+			"TeamSizes":
+			{
+			},
+			"TeamColors":
+			{
+			},
+			"TeamDisplayStrings":
+			{
+			},
+			"ConfigMetadata":
+			{
+			},
+			"IsGameRunning": false,
+			"IsFanfareActive": false,
+			"TeamColorsArray":
+			{
+				"type": "NetworkedRawData",
+				"value": ""
+			}
+		},
+		"running": false
+	},
+	"key": "CenterSlot"
+}

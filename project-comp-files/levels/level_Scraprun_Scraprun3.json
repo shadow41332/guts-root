@@ -1,0 +1,25 @@
+{
+	"settings":
+	{
+		"displayName": "Scraprun/Scraprun3",
+		"description": "",
+		"iconName": "",
+		"subProjects": [
+			{
+				"projectLinkVersion": 1,
+				"projectId": "0483F5DB4F679D7199B9E4874456CFA9",
+				"dataSource": "BakedFile",
+				"type": "Gamemode",
+				"editId": 0,
+				"saveTime": "2025.12.09-19.34.22",
+				"versionIdentifier": "00000000-",
+				"versionRange": "()",
+				"bundledIndex": "(0)"
+			}
+		]
+	},
+	"saveTime": "2025.12.09-19.34.22",
+	"projectId": "0483F5DB4F679D7199B9E4874456CFA9",
+	"MetaProjectVersion": 11,
+	"SandboxMigrationVersion": 118
+}

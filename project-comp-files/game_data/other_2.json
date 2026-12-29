@@ -1,0 +1,18 @@
+{
+	"bundledSources": [
+		{
+			"projectLinkVersion": 1,
+			"projectId": "55EC844B4503615FE7C3BD86E90834F6",
+			"dataSource": "BakedFile",
+			"type": "Quests",
+			"versionIdentifier": "00000000-",
+			"saveTime": "0001.01.01-00.00.00",
+			"loadTime": "0001.01.01-00.00.00",
+			"versionRange": "()",
+			"bundledIndex": "()"
+		}
+	],
+	"bundledDataBundles": [
+		"/Script/SandboxEngine.SandboxProjectDataBundle'/Game/A2/Maps/Utility/UEDPIE_0_LI_CleanSandbox.LI_CleanSandbox:SandboxProjectManager_0.SandboxProjectDataBundle_10'"
+	]
+}

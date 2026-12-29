@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Comp Station Dashboard</title>
+<meta name="claude:search" content="Project Comp Orion Drift station dashboard. VR game management console for fleet management, game modes, inventory, progression, leaderboards, storefront, event board, arena sign-ups, moderation. Dark themed control panel resembling an in-game tablet UI.">
+<style>
+/* Palette: deep space blue bg, orange accent, muted panels */
+:root {
+  --bg: #0a0a14;
+  --panel: #12121f;
+  --panel-raised: #1a1a2e;
+  --border: #2a2a3e;
+  --text: #e0e0e8;
+  --text-dim: #8888a0;
+  --accent: #ff6600;
+  --accent-glow: #ff660033;
+  --accent-dim: #cc5200;
+  --danger: #ff3344;
+  --success: #22cc66;
+  --warn: #ffaa22;
+  --font-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow: hidden; }
+
+.app {
+  display: grid;
+  grid-template-rows: 48px 42px 1fr;
+  height: 100%;
+}
+
+/* Title bar */
+.titlebar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+.titlebar .logo {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 14px; color: #fff;
+}
+.titlebar h1 {
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 15px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.titlebar .user-pill {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px 4px 4px;
+  cursor: pointer;
+}
+.titlebar .avatar {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--accent), #cc2288);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 12px; color: #fff;
+}
+.titlebar .username {
+  font-size: 13px; font-weight: 500;
+}
+.titlebar .status-dot {
+  width: 8px; height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+}
+
+/* Tab bar */
+.tabbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: stretch;
+  padding: 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabbar::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 0 16px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--accent);
+}
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 8px; right: 8px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px 1px 0 0;
+}
+
+/* Main content */
+.content {
+  overflow-y: auto;
+  padding: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Panels */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Welcome view */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+.welcome .big-avatar {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--accent), #cc2288);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 32px; color: #fff;
+  margin-bottom: 20px;
+  box-shadow: 0 0 40px var(--accent-glow);
+}
+.welcome h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.welcome p {
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+/* Station grid */
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 900px;
+}
+.station-card {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.station-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.station-card .sc-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.station-card h3 {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 4px;
+}
+.station-card p {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* Stat tiles */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat-tile {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.stat-tile .st-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.stat-tile .st-value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stat-tile .st-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--panel-raised); }
+
+/* Tags / badges */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.tag-orange { background: #ff660022; color: var(--accent); border: 1px solid #ff660044; }
+.tag-green { background: #22cc6622; color: var(--success); border: 1px solid #22cc6644; }
+.tag-red { background: #ff334422; color: var(--danger); border: 1px solid #ff334444; }
+.tag-yellow { background: #ffaa2222; color: var(--warn); border: 1px solid #ffaa2244; }
+.tag-blue { background: #4488ff22; color: #6699ff; border: 1px solid #4488ff44; }
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+
+/* Level list */
+.level-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.level-item {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.level-item:hover { border-color: var(--accent); }
+.level-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.level-item .li-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+.level-item .li-ver {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Game mode cards */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.mode-card {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.mode-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.mode-card h3 {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 600;
+  margin-bottom: 6px;
+}
+.mode-card .mc-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+.mode-card .mc-players {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* Inventory grid */
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+.inv-item {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.inv-item:hover { border-color: var(--accent); }
+.inv-icon {
+  width: 48px; height: 48px;
+  margin: 0 auto 8px;
+  background: var(--bg);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 22px;
+}
+.inv-item .ii-name {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.inv-item .ii-rarity {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Progress bars */
+.progress-bar {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.search-box input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.search-box input::placeholder { color: var(--text-dim); }
+.search-icon { color: var(--text-dim); font-size: 14px; }
+
+/* Leaderboard */
+.lb-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 100px 80px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.lb-row:last-child { border-bottom: none; }
+.lb-rank {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.lb-rank.gold { color: #ffd700; }
+.lb-rank.silver { color: #c0c0c0; }
+.lb-rank.bronze { color: #cd7f32; }
+.lb-name {
+  font-weight: 500;
+  font-size: 14px;
+}
+.lb-score {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .station-grid { grid-template-columns: 1fr; }
+  .level-list { grid-template-columns: 1fr; }
+  .mode-grid { grid-template-columns: 1fr; }
+  .inv-grid { grid-template-columns: repeat(3, 1fr); }
+  .tab { padding: 0 10px; font-size: 11px; }
+}
+
+/* View transitions */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Scrollbar */
+.content::-webkit-scrollbar { width: 6px; }
+.content::-webkit-scrollbar-track { background: transparent; }
+.content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="logo">OD</div>
+    <h1>Project Comp Game Dashboard</h1>
+    <div class="user-pill" id="userPill">
+      <div class="avatar">J</div>
+      <span class="username">Jolly</span>
+      <span class="status-dot"></span>
+    </div>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="home">Home</button>
+    <button class="tab" data-tab="stations">Stations</button>
+    <button class="tab" data-tab="fleet">Fleet</button>
+    <button class="tab" data-tab="gamemodes">Game Modes</button>
+    <button class="tab" data-tab="levels">Levels</button>
+    <button class="tab" data-tab="inventory">Inventory</button>
+    <button class="tab" data-tab="progression">Progression</button>
+    <button class="tab" data-tab="storefront">Storefront</button>
+    <button class="tab" data-tab="leaderboards">Leaderboards</button>
+    <button class="tab" data-tab="events">Events</button>
+    <button class="tab" data-tab="arena">Arena</button>
+    <button class="tab" data-tab="moderation">Moderation</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="content">
+
+    <!-- HOME -->
+    <div class="view active" id="view-home">
+      <div class="welcome">
+        <div class="big-avatar">J</div>
+        <h2>Welcome ! Jolly</h2>
+        <p>Please choose a station</p>
+        <div class="station-grid">
+          <div class="station-card" onclick="switchTab('stations')">
+            <div class="sc-icon" style="background:#ff660022; color:var(--accent);">&#9733;</div>
+            <h3>Station Browser</h3>
+            <p>Browse active stations and districts across the drift</p>
+          </div>
+          <div class="station-card" onclick="switchTab('fleet')">
+            <div class="sc-icon" style="background:#4488ff22; color:#6699ff;">&#9881;</div>
+            <h3>Fleet Management</h3>
+            <p>Configure and manage fleet settings, teams, and sessions</p>
+          </div>
+          <div class="station-card" onclick="switchTab('gamemodes')">
+            <div class="sc-icon" style="background:#22cc6622; color:var(--success);">&#9654;</div>
+            <h3>Game Modes</h3>
+            <p>Driftball, Scraprun, Parkour, Racing, Arena, Combat</p>
+          </div>
+          <div class="station-card" onclick="switchTab('inventory')">
+            <div class="sc-icon" style="background:#cc228822; color:#ee44aa;">&#9830;</div>
+            <h3>Inventory</h3>
+            <p>Cosmetics, loadouts, badges, and collected items</p>
+          </div>
+          <div class="station-card" onclick="switchTab('progression')">
+            <div class="sc-icon" style="background:#ffaa2222; color:var(--warn);">&#9650;</div>
+            <h3>Progression</h3>
+            <p>Tech trees, quest beacons, and challenge tracking</p>
+          </div>
+          <div class="station-card" onclick="switchTab('leaderboards')">
+            <div class="sc-icon" style="background:#ffd70022; color:#ffd700;">&#9813;</div>
+            <h3>Leaderboards</h3>
+            <p>Challenge rankings, season stats, and top players</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATIONS -->
+    <div class="view" id="view-stations">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Active Stations</div><div class="st-value">6</div><div class="st-sub">Districts online</div></div>
+        <div class="stat-tile"><div class="st-label">Players Online</div><div class="st-value" style="color:var(--success)">247</div><div class="st-sub">Across all stations</div></div>
+        <div class="stat-tile"><div class="st-label">Active Games</div><div class="st-value" style="color:var(--accent)">18</div><div class="st-sub">Running sessions</div></div>
+        <div class="stat-tile"><div class="st-label">Server Region</div><div class="st-value" style="font-size:18px">US-E</div><div class="st-sub">42ms avg ping</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">District Stations</span>
+          <button class="btn btn-ghost" style="font-size:11px;">Refresh</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>District</th><th>Status</th><th>Players</th><th>Games</th><th>Capacity</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Club</strong></td><td><span class="tag tag-green">Online</span></td><td>62</td><td>4</td><td>72%</td></tr>
+            <tr><td><strong>Driftball</strong></td><td><span class="tag tag-green">Online</span></td><td>45</td><td>5</td><td>58%</td></tr>
+            <tr><td><strong>Parkour</strong></td><td><span class="tag tag-green">Online</span></td><td>38</td><td>3</td><td>44%</td></tr>
+            <tr><td><strong>Scrap</strong></td><td><span class="tag tag-green">Online</span></td><td>51</td><td>4</td><td>65%</td></tr>
+            <tr><td><strong>Space</strong></td><td><span class="tag tag-yellow">Busy</span></td><td>34</td><td>1</td><td>89%</td></tr>
+            <tr><td><strong>Spine</strong></td><td><span class="tag tag-green">Online</span></td><td>17</td><td>1</td><td>22%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FLEET -->
+    <div class="view" id="view-fleet">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Your Fleet</div><div class="st-value">GUTS</div><div class="st-sub">Fleet tag</div></div>
+        <div class="stat-tile"><div class="st-label">Members</div><div class="st-value">12</div><div class="st-sub">Active roster</div></div>
+        <div class="stat-tile"><div class="st-label">Fleet Rank</div><div class="st-value" style="color:var(--accent)">#4</div><div class="st-sub">Competitive</div></div>
+        <div class="stat-tile"><div class="st-label">Win Rate</div><div class="st-value" style="color:var(--success)">67%</div><div class="st-sub">Last 30 days</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Fleet Roster</span>
+          <button class="btn btn-primary" style="font-size:11px;">Invite Player</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Player</th><th>Role</th><th>Status</th><th>Games</th><th>K/D</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Jolly</strong></td><td><span class="tag tag-orange">Admin</span></td><td><span class="tag tag-green">Online</span></td><td>342</td><td>2.4</td></tr>
+            <tr><td><strong>Air</strong></td><td><span class="tag tag-blue">Captain</span></td><td><span class="tag tag-green">Online</span></td><td>289</td><td>1.9</td></tr>
+            <tr><td><strong>NULL</strong></td><td><span class="tag tag-blue">Captain</span></td><td><span class="tag tag-green">Online</span></td><td>215</td><td>2.1</td></tr>
+            <tr><td><strong>TETO</strong></td><td><span class="tag tag-yellow">Member</span></td><td><span class="tag tag-red">Offline</span></td><td>178</td><td>1.6</td></tr>
+            <tr><td><strong>Raxy</strong></td><td><span class="tag tag-yellow">Member</span></td><td><span class="tag tag-green">Online</span></td><td>156</td><td>1.8</td></tr>
+            <tr><td><strong>Sax</strong></td><td><span class="tag tag-yellow">Member</span></td><td><span class="tag tag-red">Offline</span></td><td>134</td><td>1.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Fleet Config</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="stat-tile"><div class="st-label">Team Size</div><div class="st-value">4v4</div></div>
+          <div class="stat-tile"><div class="st-label">Team Colors</div><div class="st-value" style="font-size:14px;"><span style="color:#ff6600">Orange</span> vs <span style="color:#4488ff">Blue</span></div></div>
+          <div class="stat-tile"><div class="st-label">Default Mode</div><div class="st-value" style="font-size:16px">Driftball</div></div>
+          <div class="stat-tile"><div class="st-label">Region Lock</div><div class="st-value" style="font-size:16px; color:var(--danger)">Off</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME MODES -->
+    <div class="view" id="view-gamemodes">
+      <div class="panel-header" style="margin-bottom:16px;">
+        <span class="panel-title">Available Game Modes</span>
+        <span style="color:var(--text-dim); font-size:13px;">13 modes</span>
+      </div>
+      <div class="mode-grid" id="modeGrid"></div>
+    </div>
+
+    <!-- LEVELS -->
+    <div class="view" id="view-levels">
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <span class="panel-title">Level Browser</span>
+          <span style="color:var(--text-dim); font-size:13px;">53 levels</span>
+        </div>
+        <div class="search-box" style="margin-bottom:16px;">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" placeholder="Search levels..." id="levelSearch" oninput="filterLevels()">
+        </div>
+        <div class="level-list" id="levelList"></div>
+      </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="view" id="view-inventory">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Total Items</div><div class="st-value">47</div></div>
+        <div class="stat-tile"><div class="st-label">Cosmetics</div><div class="st-value" style="color:var(--accent)">23</div></div>
+        <div class="stat-tile"><div class="st-label">Badges</div><div class="st-value" style="color:#ffd700">8</div></div>
+        <div class="stat-tile"><div class="st-label">Loadouts</div><div class="st-value">3</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Cosmetic Loadouts</span>
+          <button class="btn btn-primary" style="font-size:11px;">New Loadout</button>
+        </div>
+        <div class="inv-grid" id="invGrid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Badges Collection</span>
+        </div>
+        <div class="inv-grid" id="badgeGrid"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESSION -->
+    <div class="view" id="view-progression">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Player Level</div><div class="st-value" style="color:var(--accent)">42</div><div class="st-sub">1,247 XP to next</div></div>
+        <div class="stat-tile"><div class="st-label">Season Pass</div><div class="st-value">Tier 28</div><div class="st-sub">72 / 100</div></div>
+        <div class="stat-tile"><div class="st-label">Active Quests</div><div class="st-value" style="color:var(--warn)">5</div></div>
+        <div class="stat-tile"><div class="st-label">Completed</div><div class="st-value" style="color:var(--success)">134</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Quest Beacons</span></div>
+        <div id="questList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Tech Tree</span></div>
+        <div id="techTree"></div>
+      </div>
+    </div>
+
+    <!-- STOREFRONT -->
+    <div class="view" id="view-storefront">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Credits</div><div class="st-value" style="color:var(--accent)">3,420</div></div>
+        <div class="stat-tile"><div class="st-label">Premium</div><div class="st-value" style="color:#cc2288">150</div></div>
+        <div class="stat-tile"><div class="st-label">Daily Reset</div><div class="st-value" style="font-size:16px">4h 22m</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Featured Items</span></div>
+        <div class="inv-grid" id="storeGrid"></div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARDS -->
+    <div class="view" id="view-leaderboards">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Season Leaderboard</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" style="font-size:11px;" onclick="showLB('driftball')">Driftball</button>
+            <button class="btn btn-ghost" style="font-size:11px;" onclick="showLB('scraprun')">Scraprun</button>
+            <button class="btn btn-ghost" style="font-size:11px;" onclick="showLB('parkour')">Parkour</button>
+          </div>
+        </div>
+        <div id="lbContent"></div>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="view" id="view-events">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Event Board</span></div>
+        <div id="eventList"></div>
+      </div>
+    </div>
+
+    <!-- ARENA -->
+    <div class="view" id="view-arena">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Arena Rank</div><div class="st-value" style="color:var(--accent)">Diamond II</div></div>
+        <div class="stat-tile"><div class="st-label">Elo Rating</div><div class="st-value">1,842</div></div>
+        <div class="stat-tile"><div class="st-label">Season W/L</div><div class="st-value" style="color:var(--success)">48-21</div></div>
+        <div class="stat-tile"><div class="st-label">Win Streak</div><div class="st-value" style="color:var(--warn)">5</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Arena Sign-ups</span>
+          <button class="btn btn-primary" style="font-size:11px;">Queue Up</button>
+        </div>
+        <div id="arenaList"></div>
+      </div>
+    </div>
+
+    <!-- MODERATION -->
+    <div class="view" id="view-moderation">
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-label">Reports Queue</div><div class="st-value" style="color:var(--danger)">3</div></div>
+        <div class="stat-tile"><div class="st-label">Active Bans</div><div class="st-value">7</div></div>
+        <div class="stat-tile"><div class="st-label">Warnings Issued</div><div class="st-value">24</div></div>
+        <div class="stat-tile"><div class="st-label">Your Role</div><div class="st-value" style="font-size:16px; color:var(--accent)">Admin</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Recent Reports</span></div>
+        <table class="data-table">
+          <thead><tr><th>Player</th><th>Reason</th><th>Reported By</th><th>Time</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>xDrif7er</td><td><span class="tag tag-red">Exploit</span></td><td>Raxy</td><td>12m ago</td><td><button class="btn btn-ghost" style="font-size:10px; padding:4px 8px;">Review</button></td></tr>
+            <tr><td>NoobSlayer99</td><td><span class="tag tag-yellow">Toxicity</span></td><td>Air</td><td>1h ago</td><td><button class="btn btn-ghost" style="font-size:10px; padding:4px 8px;">Review</button></td></tr>
+            <tr><td>gh0stRider</td><td><span class="tag tag-orange">Griefing</span></td><td>NULL</td><td>3h ago</td><td><button class="btn btn-ghost" style="font-size:10px; padding:4px 8px;">Review</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Permissions</span></div>
+        <table class="data-table">
+          <thead><tr><th>Permission</th><th>Status</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Admin</td><td><span class="tag tag-green">Granted</span></td><td>Full dashboard access</td></tr>
+            <tr><td>EventHost</td><td><span class="tag tag-green">Granted</span></td><td>Create and manage events</td></tr>
+            <tr><td>Moderation</td><td><span class="tag tag-green">Granted</span></td><td>Ban, warn, review reports</td></tr>
+            <tr><td>FleetConfigRead</td><td><span class="tag tag-green">Granted</span></td><td>View fleet configuration</td></tr>
+            <tr><td>FleetConfigWrite</td><td><span class="tag tag-green">Granted</span></td><td>Modify fleet configuration</td></tr>
+            <tr><td>Debug</td><td><span class="tag tag-red">Denied</span></td><td>Debug tools and logging</td></tr>
+            <tr><td>AnonymousMode</td><td><span class="tag tag-yellow">Pending</span></td><td>Hide identity in-game</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const LEVELS = {"Asteroids":{v:11,sv:27},"Basic":{v:11,sv:10},"BigBall":{v:11,sv:27},"BunnyHop":{v:11,sv:27},"Capture The Beacon":{v:11,sv:10},"CurvedPath":{v:11,sv:27},"CurvedPath2":{v:11,sv:27},"CurvedPathInverted":{v:11,sv:118},"DebuggingPromises":{v:10,sv:8},"DriftMine Main":{v:10,sv:7},"EasyColumns":{v:11,sv:118},"EasySteppingStones":{v:11,sv:27},"Empty":{v:1,sv:0},"Fan":{v:11,sv:118},"Fork":{v:11,sv:27},"HaydenDriftMine":{v:9,sv:7},"HunterDriftMine":{v:9,sv:7},"JakeTrapTesting":{v:11,sv:10},"MonkeyBars":{v:11,sv:118},"PKR Rockwall":{v:11,sv:118},"Platforms":{v:11,sv:27},"Plinko":{v:11,sv:27},"RCBallMaze":{v:11,sv:27},"RedCoin":{v:11,sv:14},"ReplicationTest":{v:11,sv:10},"Rotisserie":{v:11,sv:27},"Scraprun":{v:1,sv:0},"ScraprunEndTrap":{v:11,sv:118},"ScraprunStartArea":{v:11,sv:118},"Scraprun 2":{v:11,sv:27},"Scraprun 3":{v:11,sv:118},"SingleTemplate":{v:11,sv:10},"Spinners":{v:11,sv:118},"StickySlime":{v:11,sv:27},"TrapDoor":{v:11,sv:27},"TwoPaths":{v:11,sv:118},"Driftball Comp":{v:11,sv:28},"Soccer Big":{v:11,sv:10},"ZDrift":{v:11,sv:118},"ZDrift2":{v:11,sv:10}};
+
+const MODES = [
+  {name:"Driftball",desc:"Fast-paced VR ball sport. Score goals using drift mechanics.",players:"4v4",color:"#ff6600"},
+  {name:"Driftball Comp",desc:"Ranked competitive driftball with Elo matchmaking.",players:"4v4",color:"#ff3344"},
+  {name:"Scraprun",desc:"Obstacle course gauntlet with 19 unique traps. First to finish wins.",players:"2-8",color:"#22cc66"},
+  {name:"Scraprun 2",desc:"Extended scraprun with new trap sequences and harder routes.",players:"2-8",color:"#22cc66"},
+  {name:"Scraprun 3",desc:"The ultimate scraprun challenge. Quest beacons active.",players:"2-8",color:"#22cc66"},
+  {name:"Parkour",desc:"Timed parkour runs through districts. Beat your personal best.",players:"1-4",color:"#4488ff"},
+  {name:"Racing",desc:"High-speed drift racing through space corridors.",players:"2-6",color:"#cc2288"},
+  {name:"Arena",desc:"Team combat with loadouts and respawns. Elimination rounds.",players:"4v4",color:"#ff3344"},
+  {name:"Combat",desc:"Free-for-all combat. Last player standing wins.",players:"2-8",color:"#ff3344"},
+  {name:"Social",desc:"Hang out in the club district. No combat, just vibes.",players:"1-16",color:"#aa66ff"},
+  {name:"DriftMine",desc:"Cooperative mining expedition. Collect resources and escape.",players:"2-4",color:"#ffaa22"},
+  {name:"Capture The Beacon",desc:"Team objective mode. Capture and hold beacons to score.",players:"4v4",color:"#4488ff"},
+  {name:"Soccer",desc:"VR soccer on the big field. Physics-based ball control.",players:"4v4",color:"#22cc66"}
+];
+
+const TRAPS = ["BigBall","BunnyHop","Asteroids","CurvedPath","CurvedPath2","CurvedPathInverted","EasyColumns","Fork","MonkeyBars","Platforms","TwoPaths","EasySteppingStones","Fan","Plinko","RCBallMaze","Rotisserie","Spinners","StickySlime","TrapDoor"];
+
+const COSMETICS = [
+  {name:"Drift Helmet",rarity:"Legendary",icon:"&#9733;",color:"#ffd700"},
+  {name:"Neon Visor",rarity:"Epic",icon:"&#9830;",color:"#cc2288"},
+  {name:"Scrap Armor",rarity:"Rare",icon:"&#9632;",color:"#4488ff"},
+  {name:"Ghost Suit",rarity:"Epic",icon:"&#9671;",color:"#cc2288"},
+  {name:"Club Pass",rarity:"Common",icon:"&#9679;",color:"#888"},
+  {name:"Flame Trail",rarity:"Legendary",icon:"&#9733;",color:"#ffd700"},
+  {name:"Speed Boost",rarity:"Rare",icon:"&#9650;",color:"#4488ff"},
+  {name:"Galaxy Skin",rarity:"Epic",icon:"&#9830;",color:"#cc2288"},
+  {name:"Arena Champ",rarity:"Legendary",icon:"&#9813;",color:"#ffd700"}
+];
+
+const BADGES = [
+  {name:"First Win",icon:"&#9733;",color:"var(--accent)"},
+  {name:"100 Games",icon:"&#9733;",color:"#ffd700"},
+  {name:"Scraprun King",icon:"&#9813;",color:"#22cc66"},
+  {name:"Driftball MVP",icon:"&#9733;",color:"#4488ff"},
+  {name:"Fleet Leader",icon:"&#9881;",color:"var(--accent)"},
+  {name:"Parkour Master",icon:"&#9650;",color:"#cc2288"},
+  {name:"Social Star",icon:"&#9829;",color:"#aa66ff"},
+  {name:"Arena Diamond",icon:"&#9830;",color:"#4488ff"}
+];
+
+const QUESTS = [
+  {name:"Win 5 Driftball matches",prog:3,total:5,xp:500},
+  {name:"Complete Scraprun 3 under 2:00",prog:0,total:1,xp:1000},
+  {name:"Collect 20 resources in DriftMine",prog:14,total:20,xp:300},
+  {name:"Reach Parkour checkpoint 15",prog:12,total:15,xp:400},
+  {name:"Play 10 Arena matches",prog:7,total:10,xp:600}
+];
+
+const TECH = [
+  {name:"Drift Speed I",unlocked:true},
+  {name:"Drift Speed II",unlocked:true},
+  {name:"Drift Speed III",unlocked:false},
+  {name:"Ball Control I",unlocked:true},
+  {name:"Ball Control II",unlocked:false},
+  {name:"Armor Plating I",unlocked:true},
+  {name:"Armor Plating II",unlocked:true},
+  {name:"Armor Plating III",unlocked:false},
+  {name:"Boost Duration I",unlocked:true},
+  {name:"Boost Duration II",unlocked:false}
+];
+
+const STORE = [
+  {name:"Plasma Trail",price:"800",icon:"&#10047;",color:"#cc2288",rarity:"Epic"},
+  {name:"Chrome Visor",price:"1200",icon:"&#9830;",color:"#ffd700",rarity:"Legendary"},
+  {name:"Nebula Suit",price:"600",icon:"&#9632;",color:"#4488ff",rarity:"Rare"},
+  {name:"Speed Flame",price:"400",icon:"&#9650;",color:"var(--accent)",rarity:"Rare"},
+  {name:"Dark Matter",price:"1500",icon:"&#9733;",color:"#aa66ff",rarity:"Legendary"},
+  {name:"Drift Crown",price:"2000",icon:"&#9813;",color:"#ffd700",rarity:"Legendary"}
+];
+
+const LB_DATA = {
+  driftball: [
+    {name:"Jolly",score:4280},{name:"Air",score:3920},{name:"xViper",score:3810},{name:"NULL",score:3650},
+    {name:"Raxy",score:3410},{name:"TETO",score:3200},{name:"StormZ",score:2980},{name:"IceKing",score:2840},
+    {name:"DriftKid",score:2710},{name:"SkyHigh",score:2590}
+  ],
+  scraprun: [
+    {name:"Air",score:5100},{name:"Jolly",score:4870},{name:"SpeedDemon",score:4650},{name:"NULL",score:4320},
+    {name:"TrapMaster",score:4100},{name:"Raxy",score:3900},{name:"RunnerX",score:3720},{name:"TETO",score:3550},
+    {name:"FastHands",score:3380},{name:"ScrapKing",score:3200}
+  ],
+  parkour: [
+    {name:"Jolly",score:6200},{name:"WallRunner",score:5900},{name:"Air",score:5600},{name:"FlipKing",score:5300},
+    {name:"NULL",score:5050},{name:"JumpMaster",score:4800},{name:"Raxy",score:4550},{name:"SkyWalker",score:4300},
+    {name:"TETO",score:4100},{name:"VertKing",score:3900}
+  ]
+};
+
+const EVENTS = [
+  {name:"New Year's Drift Tournament",date:"Jan 1, 2027",status:"Upcoming",mode:"Driftball Comp",prize:"5000 Credits + Exclusive Skin"},
+  {name:"Scraprun Championship S4",date:"Jan 5, 2027",status:"Registration Open",mode:"Scraprun 3",prize:"Championship Badge + 3000 Credits"},
+  {name:"Fleet Wars: Winter Edition",date:"Jan 10, 2027",status:"Upcoming",mode:"Arena",prize:"Fleet Trophy + 10000 Credits"},
+  {name:"Parkour Time Trials",date:"Dec 30, 2026",status:"Live",mode:"Parkour",prize:"Speed Badge + 1500 Credits"}
+];
+
+const ARENA_QUEUES = [
+  {name:"Ranked Driftball",mode:"4v4",wait:"~2 min",players:48,rank:"Diamond+"},
+  {name:"Ranked Arena",mode:"4v4",wait:"~3 min",players:32,rank:"All ranks"},
+  {name:"Casual Scraprun",mode:"FFA",wait:"~1 min",players:64,rank:"Unranked"},
+  {name:"Tournament Lobby",mode:"4v4",wait:"Scheduled",players:16,rank:"Invite Only"}
+];
+
+// Tab switching
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+  document.getElementById(`view-${tabId}`).classList.add('active');
+  document.querySelector('.content').scrollTop = 0;
+}
+
+document.getElementById('tabbar').addEventListener('click', e => {
+  if (e.target.classList.contains('tab')) {
+    switchTab(e.target.dataset.tab);
+  }
+});
+
+// Populate game modes
+function renderModes() {
+  const grid = document.getElementById('modeGrid');
+  grid.innerHTML = MODES.map(m => `
+    <div class="mode-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${m.color};"></div>
+      <h3>${m.name}</h3>
+      <div class="mc-desc">${m.desc}</div>
+      <div class="mc-players">Players: ${m.players}</div>
+    </div>
+  `).join('');
+}
+
+// Populate levels
+function renderLevels(filter='') {
+  const list = document.getElementById('levelList');
+  const colors = {118:'var(--accent)',27:'var(--success)',10:'#4488ff',7:'var(--warn)',0:'var(--text-dim)'};
+  const entries = Object.entries(LEVELS).filter(([n]) => n.toLowerCase().includes(filter.toLowerCase()));
+  list.innerHTML = entries.map(([name,d]) => `
+    <div class="level-item">
+      <div class="level-dot" style="background:${colors[d.sv]||'var(--text-dim)'}"></div>
+      <span class="li-name">${name}</span>
+      <span class="li-ver">v${d.v}</span>
+    </div>
+  `).join('');
+}
+
+function filterLevels() {
+  renderLevels(document.getElementById('levelSearch').value);
+}
+
+// Populate inventory
+function renderInventory() {
+  document.getElementById('invGrid').innerHTML = COSMETICS.map(c => `
+    <div class="inv-item">
+      <div class="inv-icon" style="color:${c.color}">${c.icon}</div>
+      <div class="ii-name">${c.name}</div>
+      <div class="ii-rarity" style="color:${c.color}">${c.rarity}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('badgeGrid').innerHTML = BADGES.map(b => `
+    <div class="inv-item">
+      <div class="inv-icon" style="color:${b.color}">${b.icon}</div>
+      <div class="ii-name">${b.name}</div>
+    </div>
+  `).join('');
+}
+
+// Quests and tech tree
+function renderProgression() {
+  document.getElementById('questList').innerHTML = QUESTS.map(q => `
+    <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span style="font-weight:500; font-size:14px;">${q.name}</span>
+        <span style="color:var(--accent); font-size:13px; font-variant-numeric:tabular-nums;">+${q.xp} XP</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="progress-bar" style="flex:1;">
+          <div class="progress-fill" style="width:${(q.prog/q.total)*100}%; background:${q.prog===q.total?'var(--success)':'var(--accent)'};"></div>
+        </div>
+        <span style="font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums;">${q.prog}/${q.total}</span>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('techTree').innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px;">` +
+    TECH.map(t => `
+      <div style="background:var(--panel-raised); border:1px solid ${t.unlocked?'var(--success)':'var(--border)'}; border-radius:6px; padding:10px 14px; opacity:${t.unlocked?1:0.5};">
+        <div style="font-size:13px; font-weight:500;">${t.name}</div>
+        <div style="font-size:11px; color:${t.unlocked?'var(--success)':'var(--text-dim)'}; margin-top:4px;">${t.unlocked?'Unlocked':'Locked'}</div>
+      </div>
+    `).join('') + '</div>';
+}
+
+// Store
+function renderStore() {
+  document.getElementById('storeGrid').innerHTML = STORE.map(s => `
+    <div class="inv-item">
+      <div class="inv-icon" style="color:${s.color}">${s.icon}</div>
+      <div class="ii-name">${s.name}</div>
+      <div class="ii-rarity" style="color:var(--accent)">${s.price} CR</div>
+    </div>
+  `).join('');
+}
+
+// Leaderboards
+function showLB(mode) {
+  const data = LB_DATA[mode];
+  document.getElementById('lbContent').innerHTML = data.map((p,i) => `
+    <div class="lb-row">
+      <div class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${i+1}</div>
+      <div class="lb-name">${p.name}</div>
+      <div class="lb-score">${p.score.toLocaleString()}</div>
+      <div style="text-align:right"><span class="tag ${i<3?'tag-orange':'tag-blue'}">${i<3?['1st','2nd','3rd'][i]:`#${i+1}`}</span></div>
+    </div>
+  `).join('');
+  document.querySelectorAll('#view-leaderboards .btn').forEach(b => b.className = 'btn btn-ghost');
+  event.target.className = 'btn btn-primary';
+}
+
+// Events
+function renderEvents() {
+  document.getElementById('eventList').innerHTML = EVENTS.map(e => `
+    <div style="background:var(--panel-raised); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:8px;">
+        <h3 style="font-family:var(--font-display); font-size:16px; font-weight:600;">${e.name}</h3>
+        <span class="tag ${e.status==='Live'?'tag-green':e.status==='Registration Open'?'tag-orange':'tag-blue'}">${e.status}</span>
+      </div>
+      <div style="font-size:13px; color:var(--text-dim); margin-bottom:4px;">Mode: ${e.mode} &middot; ${e.date}</div>
+      <div style="font-size:13px; color:var(--accent);">Prize: ${e.prize}</div>
+    </div>
+  `).join('');
+}
+
+// Arena
+function renderArena() {
+  document.getElementById('arenaList').innerHTML = ARENA_QUEUES.map(q => `
+    <div style="display:grid; grid-template-columns:1fr 80px 80px 80px 100px; align-items:center; padding:12px; border-bottom:1px solid var(--border);">
+      <div><strong>${q.name}</strong><div style="font-size:11px; color:var(--text-dim);">${q.rank}</div></div>
+      <div style="font-size:13px;">${q.mode}</div>
+      <div style="font-size:13px; color:var(--text-dim);">${q.wait}</div>
+      <div style="font-size:13px; font-variant-numeric:tabular-nums;">${q.players}</div>
+      <div style="text-align:right"><button class="btn btn-primary" style="font-size:10px; padding:6px 12px;">Join</button></div>
+    </div>
+  `).join('');
+}
+
+// Init
+renderModes();
+renderLevels();
+renderInventory();
+renderProgression();
+renderStore();
+showLB('driftball');
+renderEvents();
+renderArena();
+
+// Hot reload state preservation
+const h = self.claude?.hot;
+h?.ready(d => {
+  if (d.tab) switchTab(d.tab);
+});
+h?.snapshot(() => {
+  const active = document.querySelector('.tab.active');
+  return { tab: active?.dataset.tab || 'home' };
+});
+</script>
+</body>
+</html>

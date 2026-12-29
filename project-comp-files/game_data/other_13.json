@@ -1,0 +1,34 @@
+{
+	"value": {
+		"config": {
+			"player": {
+                "shouldClampSpeedOnGrabbed": false,
+                "clampSpeedOnGrabbed": {
+                  "value": 2000.0,
+                  "minValue": 0,
+                  "maxValue": 4000
+                },
+                "thrusterBeginStrengthWhileHolding": 400,
+
+                "brakeStrength": 1000,
+                "brakeStrengthWhileHolding": 400,
+		
+
+                "pushOffSpeedValue1": 150,
+                "pushOffSpeedValue2": 80,
+                "pushOffSpeedValue3": 50,
+                "pushOffSpeedValue4": 0,
+
+                "maxThrusterSpeed": {
+                    "value": 500,
+                    "minValue": 0,
+                    "maxValue": 1000
+                }
+			},
+      "ballSettings": {
+        "speedLimitWhileHolding": 450
+      }
+
+		}
+	}
+}
