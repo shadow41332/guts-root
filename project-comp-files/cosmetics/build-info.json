@@ -1,0 +1,78 @@
+{
+  "mode": "reference-unlock",
+  "version": "v0.3.0",
+  "hostVersionCode": "97375166",
+  "hostVersionName": "1.0.78384",
+  "cosmeticIds": 1179,
+  "addedCurrentIds": 123,
+  "retiredOrMisspelledIdsOmitted": 60,
+  "referenceReconstruction": "byte_exact",
+  "tests": "passed",
+  "container": "verified",
+  "containerRoundtrip": "byte_exact",
+  "compile": "not_required_already_cooked_widgets",
+  "customMenuIncluded": false,
+  "pawnReplacementIncluded": false,
+  "unlockAllGrantIncluded": true,
+  "localRigRefreshIncluded": true,
+  "equipFixVersion": "v0.2.2",
+  "crashRegression": "captured_v021_context_bug_rejected_by_regression_tests",
+  "localRigAppearance": "not_verified",
+  "equipRefresh": {
+    "stockEquipVmBytes": 966,
+    "localRefreshVmBytes": 6422,
+    "slotsRead": 29,
+    "selectedSlotComparisonReads": 1,
+    "localRigRefreshIncluded": true,
+    "structOperandContext": "explicit_player_entity",
+    "arrayContextChecks": 32,
+    "unchangedSelectionNotificationSuppressed": true,
+    "nativeEquipAndUnequipChecksPreserved": true,
+    "serverAcceptance": "not_verified",
+    "remoteVisibility": "not_verified"
+  },
+  "currencyAndBundlesIncluded": false,
+  "gameplayTest": "not_run",
+  "kickPreventionGuaranteed": false,
+  "kickBlockingHookIncluded": false,
+  "disconnectTest": "not_run_no_existing_kick_reported",
+  "inputProvenance": {
+    "obb": "C:\\Users\\jcoll\\Downloads\\main.97375166.com.AnotherAxiom.A2.obb",
+    "sha256": "6918b35e751901da61b578e2765fb8d799b673fc033d3d24b93f95b8d277aee2",
+    "versionCode": "97375166",
+    "versionName": "1.0.78384",
+    "nativeSha256": "1a0fdfcba8b61bfd05af84c3d82c4503e803b6c94638587514fcf3f843bf6096",
+    "nativePath": "C:\\Users\\jcoll\\Downloads\\insnared-cosmetics\\inputs\\97375166\\libUnreal.so",
+    "apkSha256": "0636b2925380dba5012fdb9d9451d3e2bc15807dc27d6f69853c55e8faad4808",
+    "apkPath": "C:\\Users\\jcoll\\AppData\\Local\\Temp\\opencode\\A2-97375166-base.apk",
+    "catalogTotal": 1185,
+    "cosmeticCount": 1179
+  },
+  "serverAcceptance": "not_verified",
+  "remoteVisibility": "not_verified",
+  "persistence": "not_verified",
+  "assets": [
+    "UI/WBP_CosmeticsUI.uasset",
+    "UI/WBP_Customization.uasset"
+  ],
+  "catalogSha256": "78bf909e0283ad75ec2f689c83ac3706349674b7cf45dcbda13f75ac2784b5be",
+  "referenceFiles": {
+    "A2-Android_ASTC_UnlockAllCosmetics_P.pak": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "A2-Android_ASTC_UnlockAllCosmetics_P.utoc": "8aa33aa29d80a4c1c4d2ebf3771ecb3b8f8cba5da180b5bb4e611f1e00821936",
+    "A2-Android_ASTC_UnlockAllCosmetics_P.ucas": "53e0f03bb42d8c3174009b857f163652efec433902c3595f38c31d6de85e6489"
+  },
+  "containers": {
+    "A2-Android_ASTC_InsCosmetics_P.utoc": {
+      "sha256": "93a9651f120e161ec4e8890cb68f87ad85d60b294b1404eec738f1c17ac4b445",
+      "bytes": 622
+    },
+    "A2-Android_ASTC_InsCosmetics_P.ucas": {
+      "sha256": "b9c7024618e9406ad59e0dac3e78ecee511de6250de077accf97d57448caf324",
+      "bytes": 648184
+    },
+    "A2-Android_ASTC_InsCosmetics_P.pak": {
+      "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+      "bytes": 347
+    }
+  }
+}

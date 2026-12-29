@@ -1,0 +1,12 @@
+{
+  "name": "insnared cosmetics",
+  "creator": "bob the builder",
+  "version": "v0.3.0",
+  "gameVersionCode": "97375166",
+  "gameVersionName": "1.0.78384",
+  "summary": "Kiosk unlocker with local equip/rig refresh and 1179 current cosmetic IDs",
+  "description": "Uses the supplied UnlockAllCosmetics kiosk behavior and current catalog IDs. Replaces only WBP_CosmeticsUI and WBP_Customization; no pawn or custom menu. Refreshes the local character from native equipped slots after kiosk edits. This local visual refresh does not establish server ownership or remote visibility. Targets game 1.0.78384 (97375166). Gameplay, server acceptance and persistence have not been tested; no no-kick guarantee.",
+  "tags": [
+    "cosmetics"
+  ]
+}
