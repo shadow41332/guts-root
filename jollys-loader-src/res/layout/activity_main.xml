@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/jl_bg"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="JOLLYS LOADER"
+            android:textSize="26sp"
+            android:textColor="@color/jl_orange"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="2dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Null Meridian Interactive"
+            android:textSize="11sp"
+            android:textColor="@color/jl_text_dim"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Status Panel -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/jl_panel"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Status: Waiting"
+                android:textSize="14sp"
+                android:textColor="@color/jl_cyan"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/tvRoot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Root: Checking..."
+                android:textSize="11sp"
+                android:textColor="@color/jl_text_dim"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/tvFrida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Frida: Not deployed"
+                android:textSize="11sp"
+                android:textColor="@color/jl_text_dim"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/tvTarget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Target: Not selected"
+                android:textSize="11sp"
+                android:textColor="@color/jl_text_dim"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Game Selector -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/btnSelectOD"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="ORION DRIFT"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="@color/jl_od_blue"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnSelectGilla"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="GILLA"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="@color/jl_gilla_green"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <!-- Inject Button -->
+        <Button
+            android:id="@+id/btnInject"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="SELECT A GAME"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="@color/jl_panel_light"
+            android:enabled="false"
+            android:layout_marginBottom="10dp" />
+
+        <!-- ============ OD PANEL ============ -->
+        <LinearLayout
+            android:id="@+id/panelOD"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- OD Mod Toggles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/jl_panel"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="OD MOD MENU"
+                    android:textSize="14sp"
+                    android:textColor="@color/jl_od_blue"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp" />
+
+                <Switch android:id="@+id/swOdEntitlement"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Entitlement Bypass" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_orange"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdCosmetics"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="All Cosmetics Unlocked" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_orange"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdFreeshop"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Free Shop (0 DFT)" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_orange"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdDriftium"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Infinite Driftium (999999)" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_orange"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdAdmin"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Admin Role (Panel + God Mic)" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_orange"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/jl_panel_light" android:layout_marginVertical="6dp" />
+
+                <Switch android:id="@+id/swOdGod"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="God Mode" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_cyan" android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdFly"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Fly Mode" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_cyan" android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdNoclip"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Noclip" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_cyan" android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdBoost"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Infinite Boost" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_cyan" android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdInvis"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Invisible" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_cyan" android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOdSlowmo"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Slow Motion (0.5x)" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_cyan" android:trackTint="@color/jl_panel_light" />
+            </LinearLayout>
+
+            <!-- OD Admin Commands -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/jl_panel"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="OD ADMIN COMMANDS"
+                    android:textSize="14sp"
+                    android:textColor="@color/jl_red"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button android:id="@+id/btnOdBall"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="SPAWN BALL"
+                        android:textSize="10sp" android:backgroundTint="@color/jl_panel_light"
+                        android:textColor="@color/jl_text" android:layout_marginEnd="3dp" />
+
+                    <Button android:id="@+id/btnOdNoBall"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="REMOVE BALLS"
+                        android:textSize="10sp" android:backgroundTint="@color/jl_panel_light"
+                        android:textColor="@color/jl_text" android:layout_marginEnd="3dp" />
+
+                    <Button android:id="@+id/btnOdReset"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="RESET"
+                        android:textSize="10sp" android:backgroundTint="@color/jl_panel_light"
+                        android:textColor="@color/jl_text" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="3dp">
+
+                    <Button android:id="@+id/btnOdScoreA"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="GOAL A"
+                        android:textSize="10sp" android:backgroundTint="#44EF4444"
+                        android:textColor="@color/jl_text" android:layout_marginEnd="3dp" />
+
+                    <Button android:id="@+id/btnOdScoreB"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="GOAL B"
+                        android:textSize="10sp" android:backgroundTint="#443B82F6"
+                        android:textColor="@color/jl_text" android:layout_marginEnd="3dp" />
+
+                    <Button android:id="@+id/btnOdEndMatch"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="END MATCH"
+                        android:textSize="10sp" android:backgroundTint="@color/jl_panel_light"
+                        android:textColor="@color/jl_text" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============ GILLA PANEL ============ -->
+        <LinearLayout
+            android:id="@+id/panelGilla"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Gilla Mod Toggles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/jl_panel"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="GILLA MOD MENU"
+                    android:textSize="14sp"
+                    android:textColor="@color/jl_gilla_green"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp" />
+
+                <Switch android:id="@+id/swGillaStaff"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Staff/Dev Role Spoof" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swGillaCosmetics"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="All Cosmetics Unlocked" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swGillaFreeShop"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Free Shop (0 cost)" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swGillaUnkillable"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Unkillable (God Mode)" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swGillaMonster"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Become Monster" android:textColor="@color/jl_text"
+                    android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swGillaAntiBan"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Anti-Ban / Anti-Report" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swGillaRootHide"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Root Hide / Safety Bypass" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gilla_green"
+                    android:trackTint="@color/jl_panel_light" />
+            </LinearLayout>
+
+            <!-- OWNER MENU (Gold border) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/jl_panel"
+                android:padding="14dp"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="OWNER MENU"
+                    android:textSize="14sp"
+                    android:textColor="@color/jl_gold"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Jolly // Null Meridian"
+                    android:textSize="10sp"
+                    android:textColor="@color/jl_text_dim"
+                    android:layout_marginBottom="10dp" />
+
+                <Switch android:id="@+id/swOwnerModRoom"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Mod Room Access" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gold"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOwnerRole"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Owner Role (highest perm)" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gold"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOwnerBypassAll"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Bypass All Restrictions" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gold"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <Switch android:id="@+id/swOwnerInfinCurrency"
+                    android:layout_width="match_parent" android:layout_height="38dp"
+                    android:text="Infinite Currency" android:textColor="@color/jl_text"
+                    android:checked="true" android:thumbTint="@color/jl_gold"
+                    android:trackTint="@color/jl_panel_light" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/jl_gold" android:layout_marginVertical="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button android:id="@+id/btnOwnerKickAll"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="KICK ALL"
+                        android:textSize="10sp" android:backgroundTint="#44FFD700"
+                        android:textColor="@color/jl_gold" android:layout_marginEnd="3dp" />
+
+                    <Button android:id="@+id/btnOwnerBanPlayer"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="BAN PLAYER"
+                        android:textSize="10sp" android:backgroundTint="#44EF4444"
+                        android:textColor="@color/jl_red" android:layout_marginEnd="3dp" />
+
+                    <Button android:id="@+id/btnOwnerGiveItems"
+                        android:layout_width="0dp" android:layout_height="42dp"
+                        android:layout_weight="1" android:text="GIVE ALL ITEMS"
+                        android:textSize="10sp" android:backgroundTint="#4439D353"
+                        android:textColor="@color/jl_gilla_green" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Log -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/jl_panel"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="LOG"
+                android:textSize="11sp"
+                android:textColor="@color/jl_text_dim"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="9sp"
+                android:textColor="@color/jl_cyan"
+                android:fontFamily="monospace"
+                android:maxLines="25" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
